@@ -1,5 +1,7 @@
 :root {
   --toolbar-space: 82px;
+  --footer-height: 44px;
+  --diagram-space: calc(var(--toolbar-space) + var(--footer-height) - 12px);
   color-scheme: light;
   font-family: Arial, Helvetica, sans-serif;
   color: #111;
@@ -10,7 +12,7 @@
 
 body {
   display: grid;
-  grid-template-rows: auto 1fr;
+  grid-template-rows: auto 1fr auto;
   min-height: 100svh;
   margin: 0;
 }
@@ -107,14 +109,15 @@ body {
   display: grid;
   align-content: center;
   overflow-x: auto;
-  padding: 0 12px 12px;
+  min-width: 0;
+  padding: 0 12px;
 }
 
 .viewport[hidden] { display: none; }
 
 .diagram {
   display: block;
-  width: min(100%, calc((100svh - var(--toolbar-space)) * 576 / 331), 1780px);
+  width: min(100%, calc((100svh - var(--diagram-space)) * 576 / 331), 1780px);
   min-width: min(100%, 690px);
   height: auto;
   margin-inline: auto;
@@ -264,7 +267,7 @@ body {
 .unit-symbol { font-weight: 700; }
 
 .diagram.disoluciones {
-  width: min(100%, calc((100svh - var(--toolbar-space)) * 1332 / 876), 1780px);
+  width: min(100%, calc((100svh - var(--diagram-space)) * 1332 / 876), 1780px);
 }
 
 .disoluciones .light-section { fill: #f7f7f7; }
@@ -340,4 +343,29 @@ body {
 .disoluciones .equations .sub {
   font-size: 69%;
   baseline-shift: sub;
+}
+
+.project-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding-inline: clamp(16px, 3vw, 42px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.project-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--footer-height);
+  color: #505964;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: #b4bdc6;
+}
+
+.project-footer a:hover { color: #111; text-decoration-color: currentColor; }
+.project-footer a:focus-visible { outline: 2px solid #336da6; outline-offset: -2px; }
+
+@media print {
+  .project-footer { display: none; }
 }
